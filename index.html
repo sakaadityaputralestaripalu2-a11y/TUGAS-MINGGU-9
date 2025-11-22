@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cara Kerja Internet</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      color: #1f2933;
+      background: #f5f7fa;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f7fa;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #111827e6;
+      color: #f9fafb;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: .03em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0.75rem;
+      padding: 0;
+      margin: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    nav a:hover {
+      border-color: #4b5563;
+      background: #111827;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg,#eef2ff,#f9fafb);
+      border-radius: 1.25rem;
+      padding: 2rem clamp(1.5rem, 4vw, 2.5rem);
+      margin: 1.5rem 0 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+    }
+
+    .hero p {
+      margin-top: 0.25rem;
+      color: #4b5563;
+      font-size: 0.98rem;
+    }
+
+    .hero-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #111827;
+      color: #e5e7eb;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #34d399;
+    }
+
+    .hero-diagram {
+      background: #111827;
+      border-radius: 1rem;
+      padding: 1.2rem;
+      color: #e5e7eb;
+      font-size: 0.78rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, .35);
+    }
+
+    .diagram-title {
+      font-size: 0.8rem;
+      margin-bottom: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .diagram-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .diagram-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1f2937;
+      border-radius: 0.6rem;
+      padding: 0.35rem 0.55rem;
+    }
+
+    .badge-label {
+      font-size: 0.78rem;
+      color: #e5e7eb;
+    }
+
+    .badge-sub {
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+
+    .badge-arrow {
+      font-size: 0.8rem;
+      opacity: 0.75;
+    }
+
+    section {
+      background: #ffffff;
+      border-radius: 1rem;
+      padding: 1.5rem 1.5rem 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    section h2 {
+      margin-top: 0;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    h3 {
+      margin-top: 1rem;
+      margin-bottom: 0.4rem;
+      font-size: 1.02rem;
+    }
+
+    p {
+      margin-top: 0.25rem;
+      font-size: 0.96rem;
+      color: #374151;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      margin-top: 0.25rem;
+      font-size: 0.94rem;
+    }
+
+    code, .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background: #f3f4f6;
+      border-radius: 0.25rem;
+      padding: 0.12rem 0.3rem;
+      font-size: 0.85rem;
+    }
+
+    .ref-box {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    .ref-box strong {
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: #6b7280;
+    }
+
+    .ref-box ul {
+      margin-top: 0.25rem;
+    }
+
+    .ref-box a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .ref-box a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #6b7280;
+      padding: 1rem 0 2rem;
+    }
+
+    .top-link {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 999px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+      text-decoration: none;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.3);
+    }
+
+    .top-link:hover {
+      background: #000;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-diagram {
+        order: -1;
+      }
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav ul {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <div class="nav-container">
+      <div class="logo">Cara Kerja Internet</div>
+      <nav>
+        <ul>
+          <li><a href="#umum">Umum</a></li>
+          <li><a href="#http">HTTP/HTTPS</a></li>
+          <li><a href="#domain">Nama Domain</a></li>
+          <li><a href="#hosting">Hosting</a></li>
+          <li><a href="#dns">DNS</a></li>
+          <li><a href="#browser">Browser</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Ringkasan -->
+    <section class="hero">
+      <div>
+        <div class="hero-highlight">
+          <span class="pill-dot"></span>
+          <span>Ringkasan Cepat</span>
+        </div>
+        <h1>Bagaimana Internet Bekerja?</h1>
+        <p>
+          Internet adalah jaringan besar yang menghubungkan miliaran perangkat di seluruh dunia.
+          Saat kamu mengetik alamat website di browser, banyak komponen bekerja sama:
+          <strong>browser</strong>, <strong>DNS</strong>, <strong>HTTP/HTTPS</strong>, <strong>hosting</strong>,
+          dan <strong>nama domain</strong>. Halaman ini menjelaskan langkah demi langkah.
+        </p>
+      </div>
+      <div class="hero-diagram" aria-label="Diagram alur cara kerja internet">
+        <div class="diagram-title">Diagram Alur Sederhana</div>
+        <div class="diagram-row">
+          <div class="diagram-badge">
+            <div>
+              <div class="badge-label">1. Browser</div>
+              <div class="badge-sub">Kamu ketik alamat situs</div>
+            </div>
+            <div class="badge-arrow">➡</div>
+          </div>
+          <div class="diagram-badge">
+            <div>
+              <div class="badge-label">2. DNS</div>
+              <div class="badge-sub">Mencari IP server</div>
+            </div>
+            <div class="badge-arrow">➡</div>
+          </div>
+          <div class="diagram-badge">
+            <div>
+              <div class="badge-label">3. HTTP/HTTPS</div>
+              <div class="badge-sub">Mengirim permintaan ke server</div>
+            </div>
+            <div class="badge-arrow">➡</div>
+          </div>
+          <div class="diagram-badge">
+            <div>
+              <div class="badge-label">4. Hosting</div>
+              <div class="badge-sub">Server mengirim file website</div>
+            </div>
+            <div class="badge-arrow">⬅</div>
+          </div>
+          <div class="diagram-badge">
+            <div>
+              <div class="badge-label">5. Browser Render</div>
+              <div class="badge-sub">Kamu melihat halaman web</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Cara Kerja Internet Secara Umum -->
+    <section id="umum">
+      <h2>1. Cara Kerja Internet Secara Umum</h2>
+      <p>
+        Internet (interconnected network) adalah jaringan global yang menghubungkan
+        banyak jaringan komputer lain. Komputer dan perangkat lain terhubung melalui
+        berbagai media (kabel, Wi-Fi, fiber optik, dll) dan berkomunikasi menggunakan
+        kumpulan aturan yang disebut <em>protokol</em>.
+      </p>
+      <h3>Proses sederhana ketika kamu membuka sebuah website:</h3>
+      <ul>
+        <li>Kamu mengetik alamat website (misalnya <span class="code-inline">www.contoh.com</span>) di browser.</li>
+        <li>Perangkatmu terhubung ke internet melalui ISP (Internet Service Provider).</li>
+        <li>Browser meminta ke sistem <strong>DNS</strong> untuk menerjemahkan nama domain menjadi alamat IP server.</li>
+        <li>Setelah mendapat alamat IP, browser mengirim permintaan ke server menggunakan protokol <strong>HTTP/HTTPS</strong>.</li>
+        <li>Server (tempat website di-hosting) memproses permintaan dan mengirim balik file (HTML, CSS, JS, gambar, dll).</li>
+        <li>Browser merender file tersebut menjadi tampilan visual yang kamu lihat.</li>
+      </ul>
+
+      <div class="ref-box">
+        <strong>REFERENSI</strong>
+        <ul>
+          <li>
+            Mozilla Developer Network – “How does the Internet work?”:
+            <a href="https://developer.mozilla.org/en-US/docs/Learn/Common_questions/How_does_the_Internet_work" target="_blank" rel="noopener noreferrer">
+              MDN Web Docs
+            </a>
+          </li>
+          <li>
+            Cloudflare Learning Center – “What is the Internet?”:
+            <a href="https://www.cloudflare.com/learning/network-layer/what-is-the-internet/" target="_blank" rel="noopener noreferrer">
+              Cloudflare
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. HTTP dan HTTPS -->
+    <section id="http">
+      <h2>2. HTTP dan HTTPS</h2>
+      <h3>a. Definisi HTTP</h3>
+      <p>
+        <strong>HTTP</strong> (HyperText Transfer Protocol) adalah protokol yang digunakan
+        untuk mentransfer data (seperti halaman HTML, gambar, dll) antara browser
+        dan server web. HTTP bekerja di atas protokol TCP/IP.
+      </p>
+
+      <h3>b. Cara Kerja HTTP (sederhana)</h3>
+      <ul>
+        <li>Browser membuat <em>HTTP request</em> (permintaan) ke server, misalnya metode <code>GET</code> untuk mengambil halaman.</li>
+        <li>Server menerima permintaan, memproses, dan membalas dengan <em>HTTP response</em> yang berisi:
+          <ul>
+            <li><strong>Status code</strong> (misalnya 200 OK, 404 Not Found).</li>
+            <li><strong>Header</strong> (informasi tambahan seperti jenis konten).</li>
+            <li><strong>Body</strong> (isi file HTML, JSON, dll).</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>c. Definisi HTTPS</h3>
+      <p>
+        <strong>HTTPS</strong> (HTTP Secure) adalah versi aman dari HTTP. Data yang dikirim
+        antara browser dan server dienkripsi menggunakan protokol TLS/SSL sehingga lebih
+        sulit disadap atau diubah oleh pihak ketiga.
+      </p>
+
+      <h3>d. Cara Kerja HTTPS (singkat)</h3>
+      <ul>
+        <li>Browser terhubung ke server dengan koneksi TLS/SSL.</li>
+        <li>Terdapat proses <em>handshake</em> untuk menyepakati kunci enkripsi dan memeriksa sertifikat SSL server.</li>
+        <li>Setelah koneksi aman terbentuk, komunikasi HTTP terjadi di dalam “terowongan” terenkripsi.</li>
+      </ul>
+
+      <div class="ref-box">
+        <strong>REFERENSI</strong>
+        <ul>
+          <li>
+            MDN – “An overview of HTTP”:
+            <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" target="_blank" rel="noopener noreferrer">
+              MDN Web Docs
+            </a>
+          </li>
+          <li>
+            Cloudflare – “What is HTTPS?”:
+            <a href="https://www.cloudflare.com/learning/ssl/what-is-https/" target="_blank" rel="noopener noreferrer">
+              Cloudflare
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Nama Domain -->
+    <section id="domain">
+      <h2>3. Definisi dan Cara Kerja Nama Domain</h2>
+      <h3>a. Definisi Nama Domain</h3>
+      <p>
+        <strong>Nama domain</strong> adalah alamat mudah diingat yang digunakan untuk
+        mengakses sebuah website, misalnya <span class="code-inline">google.com</span>.
+        Di balik layar, domain tersebut sebenarnya mengarah ke alamat IP (misalnya
+        <span class="code-inline">142.250.190.78</span>).
+      </p>
+
+      <h3>b. Struktur Nama Domain</h3>
+      <ul>
+        <li><strong>Subdomain</strong> (opsional): misalnya <span class="code-inline">www</span> atau <span class="code-inline">blog</span>.</li>
+        <li><strong>Second-level domain</strong>: misalnya <span class="code-inline">example</span> pada <span class="code-inline">example.com</span>.</li>
+        <li><strong>Top-level domain (TLD)</strong>: misalnya <span class="code-inline">.com</span>, <span class="code-inline">.org</span>, <span class="code-inline">.id</span>.</li>
+      </ul>
+
+      <h3>c. Cara Kerja Nama Domain</h3>
+      <ul>
+        <li>Kamu mendaftarkan nama domain ke registrar (penyedia pendaftaran domain).</li>
+        <li>Domain dikonfigurasi dengan DNS records (misalnya A record yang menunjuk ke IP server hosting).</li>
+        <li>Saat seseorang mengetik domain tersebut, sistem DNS akan menerjemahkannya menjadi alamat IP yang sesuai.</li>
+      </ul>
+
+      <div class="ref-box">
+        <strong>REFERENSI</strong>
+        <ul>
+          <li>
+            ICANN – “What is a Domain Name?”:
+            <a href="https://www.icann.org/resources/pages/domain-names-2012-02-25-en" target="_blank" rel="noopener noreferrer">
+              ICANN
+            </a>
+          </li>
+          <li>
+            Cloudflare – “What is a domain name?”:
+            <a href="https://www.cloudflare.com/learning/dns/glossary/what-is-a-domain-name/" target="_blank" rel="noopener noreferrer">
+              Cloudflare
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Hosting -->
+    <section id="hosting">
+      <h2>4. Definisi dan Cara Kerja Hosting</h2>
+      <h3>a. Definisi Hosting</h3>
+      <p>
+        <strong>Web hosting</strong> adalah layanan yang menyediakan ruang di server
+        di internet untuk menyimpan file-file website (HTML, CSS, JS, gambar, database, dll)
+        sehingga website dapat diakses oleh pengguna lain.
+      </p>
+
+      <h3>b. Cara Kerja Hosting</h3>
+      <ul>
+        <li>File website di-upload ke server hosting.</li>
+        <li>Server selalu terhubung ke internet dan memiliki alamat IP publik.</li>
+        <li>DNS mengarahkan nama domain ke alamat IP server hosting tersebut.</li>
+        <li>Saat ada permintaan HTTP/HTTPS ke domainmu, server hosting akan merespon dengan mengirimkan file yang diminta.</li>
+      </ul>
+
+      <h3>c. Jenis-jenis Hosting (contoh)</h3>
+      <ul>
+        <li><strong>Shared hosting</strong>: banyak website berbagi satu server.</li>
+        <li><strong>VPS (Virtual Private Server)</strong>: satu server fisik dibagi menjadi beberapa server virtual.</li>
+        <li><strong>Dedicated server</strong>: satu server fisik digunakan untuk satu klien.</li>
+        <li><strong>Cloud hosting</strong>: menggunakan kumpulan server (cloud) yang skalanya fleksibel.</li>
+      </ul>
+
+      <div class="ref-box">
+        <strong>REFERENSI</strong>
+        <ul>
+          <li>
+            Cloudflare – “What is web hosting?”:
+            <a href="https://www.cloudflare.com/learning/cdn/glossary/web-hosting/" target="_blank" rel="noopener noreferrer">
+              Cloudflare
+            </a>
+          </li>
+          <li>
+            DigitalOcean Community – Introduction to web hosting (artikel pengantar):
+            <a href="https://www.digitalocean.com/community/tutorials" target="_blank" rel="noopener noreferrer">
+              DigitalOcean Tutorials
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. DNS -->
+    <section id="dns">
+      <h2>5. Definisi dan Cara Kerja DNS</h2>
+      <h3>a. Definisi DNS</h3>
+      <p>
+        <strong>DNS</strong> (Domain Name System) adalah sistem yang menerjemahkan
+        nama domain yang mudah diingat menjadi alamat IP yang digunakan komputer
+        untuk saling berkomunikasi. DNS sering disebut sebagai “buku telepon” internet.
+      </p>
+
+      <h3>b. Cara Kerja DNS (sederhana)</h3>
+      <ul>
+        <li>Browser mengecek cache lokal (apakah sudah pernah mengakses domain ini).</li>
+        <li>Jika belum ada, permintaan akan dikirim ke DNS resolver (biasanya milik ISP atau DNS publik seperti 8.8.8.8).</li>
+        <li>Resolver berkomunikasi dengan server DNS lain (root, TLD, authoritative) untuk menemukan IP yang benar.</li>
+        <li>Resolver mengembalikan alamat IP ke browser.</li>
+        <li>Browser menggunakan alamat IP tersebut untuk menghubungi server hosting.</li>
+      </ul>
+
+      <h3>c. Contoh Tipe DNS Record</h3>
+      <ul>
+        <li><strong>A record</strong>: menghubungkan domain ke alamat IPv4.</li>
+        <li><strong>AAAA record</strong>: menghubungkan domain ke alamat IPv6.</li>
+        <li><strong>CNAME</strong>: alias untuk domain lain.</li>
+        <li><strong>MX</strong>: menentukan server email.</li>
+      </ul>
+
+      <div class="ref-box">
+        <strong>REFERENSI</strong>
+        <ul>
+          <li>
+            Cloudflare – “What is DNS?”:
+            <a href="https://www.cloudflare.com/learning/dns/what-is-dns/" target="_blank" rel="noopener noreferrer">
+              Cloudflare
+            </a>
+          </li>
+          <li>
+            MDN – “DNS in detail” (bagian dari seri “How does the Internet work?”):
+            <a href="https://developer.mozilla.org/en-US/docs/Learn/Common_questions/What_is_DNS" target="_blank" rel="noopener noreferrer">
+              MDN Web Docs
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Browser -->
+    <section id="browser">
+      <h2>6. Definisi dan Cara Kerja Browser</h2>
+      <h3>a. Definisi Browser</h3>
+      <p>
+        <strong>Web browser</strong> adalah aplikasi yang digunakan untuk mengakses
+        dan menampilkan halaman web. Contoh: Google Chrome, Mozilla Firefox,
+        Microsoft Edge, Safari, dan lainnya.
+      </p>
+
+      <h3>b. Tugas Utama Browser</h3>
+      <ul>
+        <li>Menerima input alamat URL dari pengguna.</li>
+        <li>Mengirim permintaan HTTP/HTTPS ke server.</li>
+        <li>Menerima respon (HTML, CSS, JS, gambar, dll).</li>
+        <li><strong>Merender</strong> HTML/CSS menjadi tampilan visual.</li>
+        <li>Menjalankan JavaScript untuk interaktivitas.</li>
+        <li>Mengelola cache, cookies, dan histori.</li>
+      </ul>
+
+      <h3>c. Proses Rendering Sederhana</h3>
+      <ul>
+        <li>Browser mengunduh dokumen HTML.</li>
+        <li>Browser membangun struktur pohon yang disebut DOM (Document Object Model) dari HTML.</li>
+        <li>Browser memproses file CSS untuk menghitung gaya (warna, ukuran, posisi, dll).</li>
+        <li>Browser menggabungkan DOM + CSSOM untuk membentuk render tree.</li>
+        <li>Render tree diubah menjadi piksel di layar.</li>
+      </ul>
+
+      <div class="ref-box">
+        <strong>REFERENSI</strong>
+        <ul>
+          <li>
+            MDN – “What is a web browser?”:
+            <a href="https://developer.mozilla.org/en-US/docs/Learn/Common_questions/What_is_a_web_browser" target="_blank" rel="noopener noreferrer">
+              MDN Web Docs
+            </a>
+          </li>
+          <li>
+            Web.dev – “How browsers work”:
+            <a href="https://web.dev/articles/howbrowserswork" target="_blank" rel="noopener noreferrer">
+              web.dev (Google)
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2025 &middot; Website statis: Cara Kerja Internet.
+    </footer>
+  </main>
+
+  <a href="#top" class="top-link">▲ Ke atas</a>
+
+  <script>
+    // Highlight menu aktif saat di-scroll (opsional)
+    const sections = document.querySelectorAll("main section[id]");
+    const navLinks = document.querySelectorAll("header nav a");
+
+    window.addEventListener("scroll", () => {
+      let currentId = "";
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 120 && rect.bottom >= 120) {
+          currentId = section.id;
+        }
+      });
+
+      navLinks.forEach(link => {
+        if (link.getAttribute("href") === "#" + currentId) {
+          link.style.backgroundColor = "#111827";
+          link.style.borderColor = "#4f46e5";
+        } else {
+          link.style.backgroundColor = "transparent";
+          link.style.borderColor = "transparent";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
